@@ -20,23 +20,33 @@ export function calculateSize(svg: string): number {
   return new Blob([svg]).size;
 }
 
+const SIZE_UNITS = ["B", "KB", "MB", "GB", "TB", "PB"];
+
 export function formatSize(bytes: number): string {
-  if (bytes === 0) {
+  if (!Number.isFinite(bytes) || bytes <= 0) {
     return "0 B";
   }
 
   const k = 1024;
-  const sizes = ["B", "KB", "MB"];
-  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  const i = Math.min(
+    SIZE_UNITS.length - 1,
+    Math.floor(Math.log(bytes) / Math.log(k))
+  );
 
-  return `${Number.parseFloat((bytes / k ** i).toFixed(1))} ${sizes[i]}`;
+  return `${Number.parseFloat((bytes / k ** i).toFixed(1))} ${SIZE_UNITS[i]}`;
 }
 
 export function formatCompressionRatio(ratio: number | undefined): string {
-  if (!ratio) {
+  if (!ratio || !Number.isFinite(ratio)) {
     return "";
   }
-  return `-${Math.round(ratio * 100)}%`;
+  const percent = Math.round(ratio * 100);
+  if (percent === 0) {
+    return "";
+  }
+  // A positive ratio is a smaller file; a negative one grew, and must not read
+  // as a double minus.
+  return `${percent > 0 ? "-" : "+"}${Math.abs(percent)}%`;
 }
 
 export function validateSvg(svg: string): boolean {
