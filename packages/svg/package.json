@@ -18,7 +18,8 @@
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "test": "bun test"
   },
   "dependencies": {
     "svgo": "^3.3.2"
@@ -26,6 +27,7 @@
   "devDependencies": {
     "@types/node": "^22.19.1",
     "tsdown": "^0.16.8",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "@anomaly/tear": "^0.4.0"
   }
 }
